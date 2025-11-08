@@ -1,0 +1,37 @@
+{
+  "name": "tradepulse",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:backend\"",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "build": "npm run build --workspace=apps/web && npm run build --workspace=apps/backend",
+    "build:web": "npm run build --workspace=apps/web",
+    "build:backend": "npm run build --workspace=apps/backend",
+    "start": "npm run start --workspace=apps/web",
+    "start:backend": "npm run start --workspace=apps/backend",
+    "lint": "npm run lint --workspace=apps/web && npm run lint --workspace=apps/backend",
+    "type-check": "npm run type-check --workspace=apps/web && npm run type-check --workspace=apps/backend",
+    "test": "npm run test --workspace=apps/web && npm run test --workspace=apps/backend",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate deploy",
+    "prisma:studio": "npx prisma studio",
+    "deploy:check": "bash scripts/check-env.sh && npm run type-check && npm run lint",
+    "deploy:prepare": "bash scripts/deploy.sh",
+    "docker:build": "docker build -f apps/backend/Dockerfile -t tradepulse-backend .",
+    "docker:run": "docker run -p 3003:3003 --env-file .env tradepulse-backend"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^10.0.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "next-auth": "^4.24.13"
+  }
+}
